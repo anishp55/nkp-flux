@@ -5,3 +5,4 @@ resources:
   - ks-cluster-credentials.yaml
   - ks-clusters.yaml
   - ks-clusters-pe-2.yaml
+  - ks-appdeployments.yaml

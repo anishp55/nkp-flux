@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../base/opencost
+patches:
+  - target:
+      kind: ConfigMap
+      name: opencost-overrides
+    patch: |-
+      - {op: replace, path: /metadata/namespace, value: engineering}
+  - target:
+      kind: AppDeployment
+      name: opencost
+    patch: |-
+      - {op: replace, path: /metadata/namespace, value: engineering}
+      - {op: replace, path: /spec/clusterSelector/matchExpressions/0/values/0, value: engineering-cluster}
+      - {op: add, path: /spec/clusterSelector/matchExpressions/0/values/-, value: engineering-cluster-2}
+      - {op: add, path: /spec/clusterSelector/matchExpressions/0/values/-, value: engineering-cluster-3}
+      - {op: add, path: /spec/clusterSelector/matchExpressions/0/values/-, value: engineering-cluster-4}
