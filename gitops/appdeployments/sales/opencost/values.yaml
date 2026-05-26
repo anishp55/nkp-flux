@@ -1,0 +1,19 @@
+opencost:
+  customPricing:
+    enabled: true
+    provider: default
+    costModel:
+      description: "example cost model - mgmt"
+      CPU: 10.00
+      RAM: 10000.00
+      GPU: 15000.00
+      storage: 500.00
+      zoneNetworkEgress: 2.00
+      regionNetworkEgress: 2.00
+      internetNetworkEgress: 1.50
+      defaultLBPrice: 10.00
+
+  metrics:
+    kubeStateMetrics:
+      emitKsmV1Metrics: false
+      emitKsmV1MetricsOnly: true

@@ -1,0 +1,19 @@
+opencost:
+  customPricing:
+    enabled: true
+    provider: default
+    costModel:
+      description: "example cost model - finance-cluster-2"
+      CPU: 1.00
+      RAM: 100.00
+      GPU: 150.00
+      storage: 5.00
+      zoneNetworkEgress: 2.00
+      regionNetworkEgress: 2.00
+      internetNetworkEgress: 1.50
+      defaultLBPrice: 1.00
+
+  metrics:
+    kubeStateMetrics:
+      emitKsmV1Metrics: false
+      emitKsmV1MetricsOnly: true

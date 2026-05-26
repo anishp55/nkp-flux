@@ -2,7 +2,6 @@ apiVersion: apps.kommander.d2iq.io/v1alpha3
 kind: AppDeployment
 metadata:
   name: opencost
-  namespace: workspace-template
 spec:
   appRef:
     kind: ClusterApp
@@ -12,6 +11,9 @@ spec:
       - key: kommander.d2iq.io/cluster-name
         operator: In
         values:
-          - cluster-template
+          - engineering-cluster
+          - engineering-cluster-2
+          - engineering-cluster-3
+          - engineering-cluster-4
   configOverrides:
     name: opencost-overrides
