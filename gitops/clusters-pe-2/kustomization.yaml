@@ -4,5 +4,8 @@ resources:
 - overlays/engineering/engineering-cluster-3
 - overlays/engineering/engineering-cluster-4
 - overlays/finance/finance-cluster-2
+- overlays/finance/finance-cluster-pe2-2
 - overlays/it/it-cluster-2
+- overlays/it/it-cluster-pe2-2
 - overlays/sales/sales-cluster-2
+- overlays/sales/sales-cluster-pe2-2

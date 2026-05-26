@@ -7,7 +7,13 @@ resources:
   - overlays/engineering/engineering-cluster-4
   - overlays/sales/sales-cluster
   - overlays/sales/sales-cluster-2
+  - overlays/sales/sales-cluster-pe1-2
+  - overlays/sales/sales-cluster-pe2-2
   - overlays/finance/finance-cluster
   - overlays/finance/finance-cluster-2
+  - overlays/finance/finance-cluster-pe1-2
+  - overlays/finance/finance-cluster-pe2-2
   - overlays/it/it-cluster
   - overlays/it/it-cluster-2
+  - overlays/it/it-cluster-pe1-2
+  - overlays/it/it-cluster-pe2-2
