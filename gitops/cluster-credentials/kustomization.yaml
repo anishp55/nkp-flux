@@ -3,6 +3,11 @@ kind: Kustomization
 resources:
   - overlays/engineering/engineering-cluster
   - overlays/engineering/engineering-cluster-2
+  - overlays/engineering/engineering-cluster-3
+  - overlays/engineering/engineering-cluster-4
   - overlays/sales/sales-cluster
+  - overlays/sales/sales-cluster-2
   - overlays/finance/finance-cluster
+  - overlays/finance/finance-cluster-2
   - overlays/it/it-cluster
+  - overlays/it/it-cluster-2
