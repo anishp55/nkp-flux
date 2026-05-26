@@ -2,6 +2,7 @@ apiVersion: apps.kommander.d2iq.io/v1alpha3
 kind: AppDeployment
 metadata:
   name: opencost
+  namespace: finance
 spec:
   appRef:
     kind: ClusterApp
