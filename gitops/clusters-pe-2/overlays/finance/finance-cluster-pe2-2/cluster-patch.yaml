@@ -7,6 +7,7 @@ metadata:
     cluster.x-k8s.io/provider: nutanix
     konvoy.d2iq.io/cluster-name: finance-cluster-pe2-2
     konvoy.d2iq.io/provider: nutanix
+    costcenter: finance
     owner: apatel
 spec:
   clusterNetwork:
