@@ -7,6 +7,8 @@ spec:
   dependsOn:
     - name: workspaces
       namespace: infra-flux-validation
+    - name: workspace-secrets
+      namespace: infra-flux-validation
   interval: 15m0s
   path: ./gitops/appdeployments
   prune: true

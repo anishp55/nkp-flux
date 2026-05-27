@@ -1,0 +1,25 @@
+credentials:
+  extraSecretRef: ""
+configuration:
+  features: EnableCSI
+  backupStorageLocation:
+    - name: velero
+      bucket: velero
+      provider: "aws"
+      default: true
+      prefix: "finance"
+      config:
+        region: us-east-1
+        s3ForcePathStyle: "true"
+        insecureSkipTLSVerify: "true"
+        s3Url: "https://10.8.16.7"
+        profile: velero
+        checksumAlgorithm: ""
+      credential:
+        key: aws
+        name: nutanix-object-credentials
+deployNodeAgent: true
+nodeAgent:
+  podVolumePath: /var/lib/kubelet/pods
+  tolerations:
+    - operator: Exists

@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: engineering
+resources:
+  - appdeployment.yaml
+configMapGenerator:
+  - name: velero-overrides
+    files:
+      - values.yaml
+generatorOptions:
+  disableNameSuffixHash: true

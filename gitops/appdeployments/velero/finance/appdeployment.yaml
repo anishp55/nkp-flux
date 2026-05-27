@@ -1,0 +1,20 @@
+apiVersion: apps.kommander.d2iq.io/v1alpha3
+kind: AppDeployment
+metadata:
+  name: velero
+  namespace: finance
+spec:
+  appRef:
+    kind: ClusterApp
+    name: velero-11.1.1
+  clusterSelector:
+    matchExpressions:
+      - key: kommander.d2iq.io/cluster-name
+        operator: In
+        values:
+          - finance-cluster
+          - finance-cluster-2
+          - finance-cluster-pe1-2
+          - finance-cluster-pe2-2
+  configOverrides:
+    name: velero-overrides

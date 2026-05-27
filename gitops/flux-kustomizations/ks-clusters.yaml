@@ -9,7 +9,7 @@ spec:
       namespace: infra-flux-validation
     - name: external-secrets
       namespace: infra-flux-validation
-    - name: cluster-credentials
+    - name: workspace-secrets
       namespace: infra-flux-validation
   postBuild:
     substituteFrom:

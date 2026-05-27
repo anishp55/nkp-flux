@@ -1,0 +1,20 @@
+apiVersion: apps.kommander.d2iq.io/v1alpha3
+kind: AppDeployment
+metadata:
+  name: velero
+  namespace: engineering
+spec:
+  appRef:
+    kind: ClusterApp
+    name: velero-11.1.1
+  clusterSelector:
+    matchExpressions:
+      - key: kommander.d2iq.io/cluster-name
+        operator: In
+        values:
+          - engineering-cluster
+          - engineering-cluster-2
+          - engineering-cluster-3
+          - engineering-cluster-4
+  configOverrides:
+    name: velero-overrides
