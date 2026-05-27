@@ -16,3 +16,5 @@ spec:
           - it-cluster-2
           - it-cluster-pe1-2
           - it-cluster-pe2-2
+  configOverrides:
+    name: cosi-driver-nutanix-config-overrides

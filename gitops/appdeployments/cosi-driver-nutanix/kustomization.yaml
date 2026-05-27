@@ -5,3 +5,25 @@ resources:
   - finance/appdeployment.yaml
   - it/appdeployment.yaml
   - sales/appdeployment.yaml
+configMapGenerator:
+  - name: cosi-driver-nutanix-config-overrides
+    namespace: engineering
+    files:
+      - values.yaml
+  - name: cosi-driver-nutanix-config-overrides
+    namespace: finance
+    files:
+      - values.yaml
+  - name: cosi-driver-nutanix-config-overrides
+    namespace: it
+    files:
+      - values.yaml
+  - name: cosi-driver-nutanix-config-overrides
+    namespace: sales
+    files:
+      - values.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+
+
+  

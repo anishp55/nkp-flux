@@ -16,3 +16,5 @@ spec:
           - finance-cluster-2
           - finance-cluster-pe1-2
           - finance-cluster-pe2-2
+  configOverrides:
+    name: cosi-driver-nutanix-config-overrides

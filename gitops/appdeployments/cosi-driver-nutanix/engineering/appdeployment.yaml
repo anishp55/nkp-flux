@@ -16,3 +16,5 @@ spec:
           - engineering-cluster-2
           - engineering-cluster-3
           - engineering-cluster-4
+  configOverrides:
+    name: cosi-driver-nutanix-config-overrides
