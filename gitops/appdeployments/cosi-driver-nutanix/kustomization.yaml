@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - engineering/appdeployment.yaml
+  - finance/appdeployment.yaml
+  - it/appdeployment.yaml
+  - sales/appdeployment.yaml

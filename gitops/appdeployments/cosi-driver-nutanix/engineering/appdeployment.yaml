@@ -1,0 +1,18 @@
+apiVersion: apps.kommander.d2iq.io/v1alpha3
+kind: AppDeployment
+metadata:
+  name: cosi-driver-nutanix
+  namespace: engineering
+spec:
+  appRef:
+    kind: ClusterApp
+    name: cosi-driver-nutanix-0.6.1
+  clusterSelector:
+    matchExpressions:
+      - key: kommander.d2iq.io/cluster-name
+        operator: In
+        values:
+          - engineering-cluster
+          - engineering-cluster-2
+          - engineering-cluster-3
+          - engineering-cluster-4
