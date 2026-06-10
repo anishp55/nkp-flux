@@ -75,7 +75,7 @@ spec:
               configuration:
                 addressRanges:
                   - start: ${IP_START}.142
-                    end: ${IP_START}.143
+                    end: ${IP_START}.145
               provider: MetalLB
           controlPlane:
             autoRenewCertificates:
