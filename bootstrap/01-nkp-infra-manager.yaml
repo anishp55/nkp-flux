@@ -16,8 +16,9 @@ rules:
       - "kommanderclusters"
     verbs: ["*"]
 
-  # Cluster API (CAPI) - For deploying the actual clusters
+  # NKP and Cluster API (CAPI) - For deploying the actual clusters
   - apiGroups:
+      - "clusters.nkp.nutanix.com"
       - "cluster.x-k8s.io"
       - "infrastructure.cluster.x-k8s.io"
       - "controlplane.cluster.x-k8s.io"

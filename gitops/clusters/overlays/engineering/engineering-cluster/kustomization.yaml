@@ -3,24 +3,21 @@ kind: Kustomization
 resources:
   - ../../../base
 patches:
-  - target: {kind: ExternalSecret, name: cluster-template-pc-credentials}
-    patch: |-
-      - {op: replace, path: /metadata/name, value: engineering-cluster-pc-credentials}
-      - {op: replace, path: /metadata/namespace, value: engineering}
-      - {op: replace, path: /spec/target/name, value: engineering-cluster-pc-credentials}
-  - target: {kind: ExternalSecret, name: cluster-template-pc-credentials-for-csi}
-    patch: |-
-      - {op: replace, path: /metadata/name, value: engineering-cluster-pc-credentials-for-csi}
-      - {op: replace, path: /metadata/namespace, value: engineering}
-      - {op: replace, path: /spec/target/name, value: engineering-cluster-pc-credentials-for-csi}
-  - target: {kind: ExternalSecret, name: cluster-template-pc-credentials-for-konnector-agent}
-    patch: |-
-      - {op: replace, path: /metadata/name, value: engineering-cluster-pc-credentials-for-konnector-agent}
-      - {op: replace, path: /metadata/namespace, value: engineering}
-      - {op: replace, path: /spec/target/name, value: engineering-cluster-pc-credentials-for-konnector-agent}
-  - target: {kind: Cluster, name: cluster-template}
+  - target:
+      group: clusters.nkp.nutanix.com
+      version: v1alpha1
+      kind: NKPCluster
+      name: cluster-template
     patch: |-
       - {op: replace, path: /metadata/name, value: engineering-cluster}
       - {op: replace, path: /metadata/namespace, value: engineering}
-  - target: {kind: Cluster, name: cluster-template}
-    path: cluster-patch.yaml
+      - {op: replace, path: /metadata/labels/konvoy.d2iq.io~1cluster-name, value: engineering-cluster}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/ccm/credentials/secretRef/name, value: engineering-cluster-pc-credentials}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/csi/providers/nutanix/credentials/secretRef/name, value: engineering-cluster-pc-credentials-for-csi}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/csi/providers/nutanix/storageClassConfigs/volume/parameters/description, value: CSI StorageClass nutanix-volume for engineering-cluster}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/konnectorAgent/credentials/secretRef/name, value: engineering-cluster-pc-credentials-for-konnector-agent}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/serviceLoadBalancer/configuration/addressRanges/0/start, value: "${IP_START}.138"}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/serviceLoadBalancer/configuration/addressRanges/0/end, value: "${IP_START}.140"}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/nutanix/controlPlaneEndpoint/host, value: "${IP_START}.137"}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/nutanix/prismCentralEndpoint/credentials/secretRef/name, value: engineering-cluster-pc-credentials}
+      - {op: replace, path: /spec/capiCluster/topology/workers/machineDeployments/0/variables/overrides/0/value/nutanix/machineDetails/subnets/0/name, value: secondary}

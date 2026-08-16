@@ -10,6 +10,6 @@ spec:
   namespaceName: infra-flux-validation
   placement:
     clusters:
-    - name: host-cluster
+    - name: nkp
   workspaceRef:
     name: kommander-workspace

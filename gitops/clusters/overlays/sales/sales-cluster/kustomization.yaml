@@ -3,24 +3,21 @@ kind: Kustomization
 resources:
   - ../../../base
 patches:
-  - target: {kind: ExternalSecret, name: cluster-template-pc-credentials}
-    patch: |-
-      - {op: replace, path: /metadata/name, value: sales-cluster-pc-credentials}
-      - {op: replace, path: /metadata/namespace, value: sales}
-      - {op: replace, path: /spec/target/name, value: sales-cluster-pc-credentials}
-  - target: {kind: ExternalSecret, name: cluster-template-pc-credentials-for-csi}
-    patch: |-
-      - {op: replace, path: /metadata/name, value: sales-cluster-pc-credentials-for-csi}
-      - {op: replace, path: /metadata/namespace, value: sales}
-      - {op: replace, path: /spec/target/name, value: sales-cluster-pc-credentials-for-csi}
-  - target: {kind: ExternalSecret, name: cluster-template-pc-credentials-for-konnector-agent}
-    patch: |-
-      - {op: replace, path: /metadata/name, value: sales-cluster-pc-credentials-for-konnector-agent}
-      - {op: replace, path: /metadata/namespace, value: sales}
-      - {op: replace, path: /spec/target/name, value: sales-cluster-pc-credentials-for-konnector-agent}
-  - target: {kind: Cluster, name: cluster-template}
+  - target:
+      group: clusters.nkp.nutanix.com
+      version: v1alpha1
+      kind: NKPCluster
+      name: cluster-template
     patch: |-
       - {op: replace, path: /metadata/name, value: sales-cluster}
       - {op: replace, path: /metadata/namespace, value: sales}
-  - target: {kind: Cluster, name: cluster-template}
-    path: cluster-patch.yaml
+      - {op: replace, path: /metadata/labels/konvoy.d2iq.io~1cluster-name, value: sales-cluster}
+      - {op: add, path: /metadata/labels/org, value: sales}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/ccm/credentials/secretRef/name, value: sales-cluster-pc-credentials}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/csi/providers/nutanix/credentials/secretRef/name, value: sales-cluster-pc-credentials-for-csi}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/csi/providers/nutanix/storageClassConfigs/volume/parameters/description, value: CSI StorageClass nutanix-volume for sales-cluster}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/konnectorAgent/credentials/secretRef/name, value: sales-cluster-pc-credentials-for-konnector-agent}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/serviceLoadBalancer/configuration/addressRanges/0/start, value: "${IP_START}.142"}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/addons/serviceLoadBalancer/configuration/addressRanges/0/end, value: "${IP_START}.143"}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/nutanix/controlPlaneEndpoint/host, value: "${IP_START}.141"}
+      - {op: replace, path: /spec/capiCluster/topology/variables/0/value/nutanix/prismCentralEndpoint/credentials/secretRef/name, value: sales-cluster-pc-credentials}
